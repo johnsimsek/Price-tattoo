@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tattoo Price Estimator</title>
+  <style>
+    html, body { margin:0; padding:0; }
+    body { background: transparent; }
+
+    :root{
+      --ivy-text:#ffffff;
+      --ivy-muted:rgba(255,255,255,.72);
+      --ivy-border:rgba(255,255,255,.12);
+      --ivy-red:#d80000;
+      --ivy-shadow: 0 12px 40px rgba(0,0,0,.50);
+    }
+
+    .ivy-wrap{
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--ivy-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .ivy-card{
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      background: #0a0a0a;
+      border: 1px solid var(--ivy-border);
+      border-radius: 12px;
+      padding: 18px 16px;
+      box-shadow: var(--ivy-shadow);
+      box-sizing: border-box;
+    }
+
+    .ivy-title{
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+
+    .ivy-sub{
+      margin: 0 0 16px 0;
+      color: var(--ivy-muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .ivy-group{
+      border-top: 1px solid var(--ivy-border);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    .ivy-label{
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .ivy-btnrow{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ivy-btn{
+      appearance: none;
+      border: 2px solid rgba(255,255,255,.16);
+      background: #000;
+      color: #fff;
+      border-radius: 10px;
+      height: 54px;
+      font-size: 15px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .05s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .ivy-btn:active{ transform: scale(.99); }
+
+    .ivy-btn--active{
+      border-color: var(--ivy-red);
+      box-shadow: 0 0 0 3px rgba(216,0,0,.15) inset;
+    }
+
+    .ivy-hint{
+      margin-top: 10px;
+      color: var(--ivy-muted);
+      font-size: 13px;
+    }
+
+    .ivy-centertext{
+      text-align: center;
+      font-weight: 800;
+      color: rgba(255,255,255,.92);
+      margin: 6px 0 10px 0;
+    }
+
+    .ivy-range{
+      padding: 4px 2px 0 2px;
+    }
+
+    .ivy-range input[type="range"]{
+      width: 100%;
+      height: 36px;
+      accent-color: #ffffff;
+    }
+
+    .ivy-scale{
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+    }
+
+    .ivy-scale--3 span{ width: 33.33%; text-align:center; }
+
+    .ivy-cta{
+      margin-top: 16px;
+      width: 100%;
+      height: 56px;
+      background: #000;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 12px;
+      font-size: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: filter .2s ease, transform .05s ease;
+    }
+
+    .ivy-cta:hover{ filter: brightness(1.08); }
+    .ivy-cta:active{ transform: scale(.99); }
+
+    .ivy-result{
+      margin-top: 14px;
+      padding: 14px 14px;
+      border: 1px solid var(--ivy-border);
+      border-radius: 12px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .ivy-result__row{
+      display:flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .ivy-price{
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+
+    .ivy-muted{ color: var(--ivy-muted); }
+
+    .ivy-footnote{
+      margin-top: 12px;
+      color: rgba(255,255,255,.52);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <section class="ivy-wrap" aria-label="Tatuoinnin hinta-arvio">
+    <div class="ivy-card">
+      <h2 class="ivy-title">Kuinka paljon tatuointi maksaa?</h2>
+      <p class="ivy-sub">Get an estimation based on the profile of your tattoo and tattoo artist.</p>
+
+      <div class="ivy-group">
+        <div class="ivy-label">Color</div>
+        <div class="ivy-btnrow" role="tablist" aria-label="Valitse väri">
+          <button type="button" class="ivy-btn ivy-btn--active" data-color="bw" role="tab" aria-selected="true">
+            BLACK &amp; GREY
+          </button>
+          <button type="button" class="ivy-btn" data-color="color" role="tab" aria-selected="false">
+            COLOR
+          </button>
+        </div>
+        <div class="ivy-hint" id="ivyColorHint">Musta &amp; harmaa</div>
+      </div>
+
+      <div class="ivy-group">
+        <div class="ivy-label">Size</div>
+        <div class="ivy-centertext" id="ivySizeText">Mini tatuointi Max Koko : 6x6</div>
+
+        <div class="ivy-range">
+          <input id="ivySize" type="range" min="0" max="4" step="1" value="0" aria-label="Koko" />
+        </div>
+
+        <div class="ivy-scale">
+          <span>Mini</span><span>Pieni</span><span>Keskik.</span><span>Iso</span><span>Extra</span>
+        </div>
+      </div>
+
+      <div class="ivy-group">
+        <div class="ivy-label">Amount of Detail</div>
+        <div class="ivy-centertext" id="ivyDetailText">Yksinkertainen</div>
+
+        <div class="ivy-range">
+          <input id="ivyDetail" type="range" min="0" max="2" step="1" value="0" aria-label="Yksityiskohtien määrä" />
+        </div>
+
+        <div class="ivy-scale ivy-scale--3">
+          <span>Yksink.</span><span>Vähän</span><span>Paljon</span>
+        </div>
+      </div>
+
+      <button type="button" class="ivy-cta" id="ivyCalc">LASKEA</button>
+
+      <div class="ivy-result" aria-live="polite">
+        <div class="ivy-result__row">
+          <span class="ivy-muted">Arvio</span>
+          <span class="ivy-price" id="ivyPrice">—</span>
+        </div>
+      </div>
+
+      <div class="ivy-footnote">
+        *Tämä on suuntaa-antava arvio. Lopullinen hinta voi vaihdella sijoituksen, ajan ja mallin mukaan.
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      const PRICES = {
+        color: { bw: 75, color: 100 },
+        size: [
+          { label: "Mini tatuointi Max Koko : 6x6", price: 0 },
+          { label: "Pieni (max koko noin: 10 x 10 cm)", price: 150 },
+          { label: "Keskikokoinen (max koko noin: 10x15)", price: 200 },
+          { label: "Iso (max koko noin: 10x20)", price: 250 },
+          { label: "Extra iso (max koko noin: 15x15)", price: 300 }
+        ],
+        detail: [
+          { label: "Yksinkertainen", price: 0 },
+          { label: "Vähän yksityiskohtia", price: 100 },
+          { label: "Yksityiskohtia", price: 125 }
+        ]
+      };
+
+      const els = {
+        btns: Array.from(document.querySelectorAll(".ivy-btn[data-color]")),
+        colorHint: document.getElementById("ivyColorHint"),
+        size: document.getElementById("ivySize"),
+        sizeText: document.getElementById("ivySizeText"),
+        detail: document.getElementById("ivyDetail"),
+        detailText: document.getElementById("ivyDetailText"),
+        calc: document.getElementById("ivyCalc"),
+        price: document.getElementById("ivyPrice")
+      };
+
+      if (!els.size || !els.detail || !els.calc) return;
+
+      let state = {
+        color: "bw",
+        sizeIndex: Number(els.size.value || 0),
+        detailIndex: Number(els.detail.value || 0)
+      };
+
+      const euro = (n) => new Intl.NumberFormat("fi-FI", { style:"currency", currency:"EUR" }).format(n);
+
+      function setActiveColor(next){
+        state.color = next;
+        els.btns.forEach(b=>{
+          const on = b.dataset.color === next;
+          b.classList.toggle("ivy-btn--active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        els.colorHint.textContent = (next === "bw") ? "Musta & harmaa" : "Väri tatuointi";
+        calculate();
+      }
+
+      function syncLabels(){
+        state.sizeIndex = Number(els.size.value);
+        state.detailIndex = Number(els.detail.value);
+
+        els.sizeText.textContent = PRICES.size[state.sizeIndex].label;
+        els.detailText.textContent = PRICES.detail[state.detailIndex].label;
+        calculate();
+      }
+
+      function calculate(){
+        const c = PRICES.color[state.color];
+        const s = PRICES.size[state.sizeIndex].price;
+        const d = PRICES.detail[state.detailIndex].price;
+        els.price.textContent = euro(c + s + d);
+      }
+
+      els.btns.forEach(b => b.addEventListener("click", ()=> setActiveColor(b.dataset.color)));
+      els.size.addEventListener("input", syncLabels);
+      els.detail.addEventListener("input", syncLabels);
+      els.calc.addEventListener("click", calculate);
+
+      setActiveColor("bw");
+      syncLabels();
+    })();
+  </script>
+</body>
+</html>
